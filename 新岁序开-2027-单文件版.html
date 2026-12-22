@@ -9473,7 +9473,10 @@ window.NEW_YEAR_FIREWORK_SAMPLES = {
     updateWallModeUi();
     renderWishWall();
 
-    const sharedOk = location.protocol === 'file:' ? false : await fetchSharedWishes();
+    // GitHub Pages / file:// are static-only hosts: skip the shared API so visitors
+    // go straight to the clearly labelled local demo wall without a failed request.
+    const staticOnlyHost = location.protocol === 'file:' || /\.github\.io$/i.test(location.hostname);
+    const sharedOk = staticOnlyHost ? false : await fetchSharedWishes();
     wallMode = sharedOk ? 'shared' : 'local';
     setWishControlsLoading(false);
     updateWallModeUi();
