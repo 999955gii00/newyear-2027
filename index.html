@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="欢庆 2027 元旦：零点前守候跨年倒数，零点自动敲钟并送上新年祝福，随后开启新岁烟花、新年签、新岁祝福与共享心愿墙。新岁序开，共赴新程。">
+  <meta name="theme-color" content="#081519">
+  <title>2027 元旦跨年倒数｜新岁序开，共赴新程</title>
+  <script>
+    (function () {
+      var target = Date.parse('2027-01-01T00:00:00+08:00');
+      document.documentElement.classList.toggle('countdown-mode', Date.now() < target);
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="fireworks-samples.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M10.8 2.2c.55 4.8 2.5 6.75 7.3 7.3-4.8.55-6.75 2.5-7.3 7.3-.55-4.8-2.5-6.75-7.3-7.3 4.8-.55 6.75-2.5 7.3-7.3Z"/>
+        <path fill="currentColor" stroke="none" opacity=".85" d="M19.3 14.2c.25 1.85 1 2.65 2.85 2.9-1.85.25-2.6 1-2.85 2.9-.25-1.9-1-2.65-2.85-2.9 1.85-.25 2.6-1.05 2.85-2.9Z"/>
+      </symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v15M6 13l6 6 6-6"/>
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9"/>
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 20V5M6 11l6-6 6 6"/>
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2.2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2.5"/>
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3.5 12h17M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9Z"/>
+      </symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24">
+        <path d="m4 20 1-4.1L16 4.9a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM13.8 7.1l3.1 3.1M5 15.9 8.1 19"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m7 7 10 10M17 7 7 17"/>
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 2.8c.5 4.7 2.1 6.4 7 7-4.9.6-6.5 2.3-7 7-.5-4.7-2.1-6.4-7-7 4.9-.6 6.5-2.3 7-7Z"/>
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M6 16.5h12l-1.3-2.1V10a4.7 4.7 0 0 0-9.4 0v4.4L6 16.5ZM10 19a2 2 0 0 0 4 0M12 3.2v1.7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="新岁序开 2027，回到首页">
+      <span class="brand__seal" aria-hidden="true">启</span>
+      <span class="brand__type">
+        <strong>新岁</strong>
+        <small>2027 · 启新</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <a class="is-active" href="#countdown" data-nav="countdown">跨年倒计时</a>
+      <a href="#fortune" data-nav="fortune">新年签</a>
+      <a href="#wishes" data-nav="wishes">心愿墙</a>
+    </nav>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启新岁音乐与音效">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-text" id="soundText">开启音乐</span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ───────────── 零点前 · 跨年倒数舞台（零点后自动让位给下面的全部内容） ───────────── -->
+    <section class="countdown-stage" id="countdownStage" aria-labelledby="stageTitle">
+      <canvas class="countdown-stage__sky" id="starTrailsCanvas" aria-hidden="true"></canvas>
+      <div class="countdown-stage__veil" aria-hidden="true"></div>
+      <div class="countdown-stage__inner">
+        <div class="countdown-stage__copy">
+          <p class="eyebrow countdown-stage__eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>2027 NEW YEAR COUNTDOWN</span><i aria-hidden="true">·</i><span>岁末守候</span>
+          </p>
+          <h1 class="countdown-stage__title" id="stageTitle">
+            <span>再见，<em>2026</em></span>
+            <span>你好，<strong>2027</strong><i class="stage-title-spark" aria-hidden="true"></i></span>
+          </h1>
+          <div class="countdown-stage__caption" aria-hidden="true">
+            <p class="countdown-stage__caption-cn" id="stageCaptionCn">烟花向星辰，所愿皆成真。</p>
+            <p class="countdown-stage__caption-en" id="stageCaptionEn">Let every wish rise with the fireworks.</p>
+          </div>
+
+          <div class="stage-countdown" id="stageCountdown" role="timer" aria-live="off" aria-label="距离 2027 年元旦的跨年倒计时">
+            <div class="stage-countdown__head">
+              <span>距 2027.01.01 还有</span>
+              <span>北京时间 · BEIJING</span>
+            </div>
+            <div class="stage-countdown__grid">
+              <div class="stage-time">
+                <strong id="stageDays">09</strong>
+                <span>天<small>DAYS</small></span>
+              </div>
+              <span class="stage-time__colon" aria-hidden="true">:</span>
+              <div class="stage-time">
+                <strong id="stageHours">00</strong>
+                <span>时<small>HRS</small></span>
+              </div>
+              <span class="stage-time__colon" aria-hidden="true">:</span>
+              <div class="stage-time">
+                <strong id="stageMinutes">00</strong>
+                <span>分<small>MIN</small></span>
+              </div>
+              <span class="stage-time__colon" aria-hidden="true">:</span>
+              <div class="stage-time">
+                <strong id="stageSeconds">00</strong>
+                <span>秒<small>SEC</small></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="countdown-stage__foot">
+            <p class="countdown-stage__unlock">
+              <i aria-hidden="true"></i>
+              <span>零点一到，新岁烟花、新年签、新岁祝福与心愿墙将如约开启。</span>
+            </p>
+            <button class="stage-sound" id="stageSoundBtn" type="button" aria-pressed="false">
+              <span class="stage-sound__pulse" aria-hidden="true"></span>
+              <span id="stageSoundText">开启声音，静候零点钟声</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="countdown-stage__art" aria-hidden="true">
+          <div class="stage-ticket">
+            <span class="stage-ticket__stub">跨年专列</span>
+            <div class="stage-ticket__content">
+              <div class="stage-ticket__head">
+                <span>NEW YEAR EXPRESS</span>
+                <span>2026 → 2027</span>
+              </div>
+              <div class="stage-ticket__body">
+                <div class="stage-ticket__stop stage-ticket__stop--old">
+                  <small>旧岁站 · STATION</small>
+                  <strong>2026</strong>
+                  <span>再见 · 感谢相伴</span>
+                </div>
+                <div class="stage-ticket__route">
+                  <i></i>
+                  <span>G2026 → G2027</span>
+                  <i></i>
+                </div>
+                <div class="stage-ticket__stop stage-ticket__stop--new">
+                  <small>新岁站 · STATION</small>
+                  <strong>2027</strong>
+                  <span>你好 · 一路生花</span>
+                </div>
+              </div>
+              <div class="stage-ticket__foot">
+                <span>2027.01.01 · 00:00 发车</span>
+                <span class="stage-ticket__seal">启新</span>
+              </div>
+            </div>
+            <span class="stage-ticket__cut" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-dots" id="stageDots" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></div>
+      <div class="final-countdown" id="finalCountdown" role="timer" aria-live="off" aria-label="最后 10 秒倒数" hidden>
+        <div class="final-countdown__halo" aria-hidden="true"></div>
+        <p class="final-countdown__kicker">新岁将至</p>
+        <span class="final-countdown__number" id="finalCountdownNumber">10</span>
+        <p class="final-countdown__hint">一起倒数，迎接 2027</p>
+      </div>
+    </section>
+
+    <!-- ───────────── 首屏 · 跨年倒计时 ───────────── -->
+    <section class="hero" id="countdown" aria-labelledby="heroTitle">
+      <div class="hero__stars" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__spotlight" id="heroSpotlight" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>2027 NEW YEAR</span><i aria-hidden="true">·</i><span>元旦</span>
+          </p>
+
+          <h1 class="hero__title" id="heroTitle">
+            <span class="hero__title-line">新岁序开</span>
+            <span class="hero__title-line">共赴<span class="hero__title-gold">新程<svg class="title-spark" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 2c4 24 12 34 36 38-24 4-32 14-36 38-4-24-12-34-36-38 24-4 32-14 36-38Z" fill="currentColor"/></svg></span></span>
+          </h1>
+
+          <p class="hero__lead">
+            把未完的故事留给今夜，把崭新的希望写进明天。<br>
+            <span class="nowrap">愿你在 2027，有梦可追，有光可循。</span>
+          </p>
+
+          <div class="hero__actions">
+            <button class="btn btn--gold" id="fireworksBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+              <span id="fireworksBtnText">点燃新岁烟花</span>
+            </button>
+            <a class="btn btn--ghost" href="#wishes">
+              <span>写下新年心愿</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <span class="art__rays"></span>
+          <span class="art__disc"></span>
+          <span class="art__disc-rim"></span>
+          <span class="art__ring">
+            <svg viewBox="0 0 500 500" focusable="false">
+              <defs>
+                <path id="ringPath" d="M250,250 m-218,0 a218,218 0 1,1 436,0 a218,218 0 1,1 -436,0"></path>
+              </defs>
+              <text>
+                <textPath href="#ringPath" startOffset="0%">HELLO 2027 · 新岁序开 · 共赴新程 · HELLO 2027 · 新岁序开 · 共赴新程 ·</textPath>
+              </text>
+            </svg>
+          </span>
+          <span class="art__orbit art__orbit--one"></span>
+          <span class="art__orbit art__orbit--two"></span>
+          <span class="art__year">2027</span>
+          <span class="art__seal"><i>元</i><i>旦</i></span>
+          <span class="art__spark art__spark--one"></span>
+          <span class="art__spark art__spark--two"></span>
+          <span class="art__spark art__spark--three"></span>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="countdown-bar" id="countdownBar">
+          <div class="countdown-bar__intro">
+            <span class="live-label"><i class="live-dot" aria-hidden="true"></i><span id="countdownKicker">跨年倒计时</span></span>
+            <p class="countdown-bar__title" id="countdownLabel">距离 2027 年元旦还有</p>
+            <p class="countdown-bar__zone" id="countdownSub">2027.01.01 00:00 · 北京时间</p>
+          </div>
+
+          <div class="countdown-clock" id="countdownClock" role="timer" aria-live="off" aria-label="距离 2027 年元旦的倒计时">
+            <div class="time-cell">
+              <span class="time-cell__value" id="cdDays">09</span>
+              <span class="time-cell__unit">天</span>
+            </div>
+            <span class="time-colon" aria-hidden="true">:</span>
+            <div class="time-cell">
+              <span class="time-cell__value" id="cdHours">00</span>
+              <span class="time-cell__unit">时</span>
+            </div>
+            <span class="time-colon" aria-hidden="true">:</span>
+            <div class="time-cell">
+              <span class="time-cell__value" id="cdMinutes">00</span>
+              <span class="time-cell__unit">分</span>
+            </div>
+            <span class="time-colon" aria-hidden="true">:</span>
+            <div class="time-cell">
+              <span class="time-cell__value" id="cdSeconds">00</span>
+              <span class="time-cell__unit">秒</span>
+            </div>
+          </div>
+
+          <span class="countdown-bar__corner" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#fortune" aria-label="向下浏览新年签">
+        <span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ───────────── 新年签 ───────────── -->
+    <section class="fortune" id="fortune" aria-labelledby="fortuneTitle">
+      <div class="fortune__deco" aria-hidden="true">
+        <span class="fortune__dots"></span>
+        <span class="fortune__word">好运</span>
+        <svg class="fortune__cloud fortune__cloud--one" viewBox="0 0 230 90" focusable="false">
+          <path d="M10 72h54c0-17 12-28 28-28 6-19 28-30 47-21 14-16 41-19 55-2 9-3 18-3 27 1"></path>
+          <path d="M38 78h146c9 0 15-6 15-14s-6-14-14-14c-3-10-13-16-24-13-8-12-25-16-37-7-13-11-35-9-44 7-13-3-26 5-29 18H38"></path>
+        </svg>
+        <svg class="fortune__cloud fortune__cloud--two" viewBox="0 0 230 90" focusable="false">
+          <path d="M10 72h54c0-17 12-28 28-28 6-19 28-30 47-21 14-16 41-19 55-2 9-3 18-3 27 1"></path>
+          <path d="M38 78h146c9 0 15-6 15-14s-6-14-14-14c-3-10-13-16-24-13-8-12-25-16-37-7-13-11-35-9-44 7-13-3-26 5-29 18H38"></path>
+        </svg>
+      </div>
+
+      <div class="container fortune__grid">
+        <div class="fortune__copy" data-reveal>
+          <p class="eyebrow eyebrow--dark">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>01</span><i aria-hidden="true">·</i><span>新年签</span>
+          </p>
+          <h2 class="section-title" id="fortuneTitle">
+            抽一支新年签，<br><em>接住新岁的好运。</em>
+          </h2>
+          <p class="section-lead">
+            八支好签，每一支都是<strong class="fortune__rank-note">上签或上上签</strong>，藏着关于启程、生长与勇气的悄悄话。<span class="nowrap">轻触卡面</span>，收下新一年想送你的那一句。
+          </p>
+
+          <ul class="fortune__points" role="list">
+            <li><strong>08</strong><span>支上签或上上签</span></li>
+            <li><strong>01</strong><span>句给你的悄悄话</span></li>
+            <li><strong>∞</strong><span>份新岁好心情</span></li>
+          </ul>
+
+          <div class="fortune__actions">
+            <button class="btn btn--red" id="fortuneBtn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+              <span id="fortuneBtnText">抽取我的新年签</span>
+            </button>
+          </div>
+          <p class="fortune__note">新年签仅供美好祝愿，愿你认真生活，也尽兴快乐。</p>
+        </div>
+
+        <div class="fortune__visual" data-reveal="scale">
+          <div class="fortune-scene">
+            <div class="fortune-scene__halo" aria-hidden="true">
+              <span class="halo__ring halo__ring--one"></span>
+              <span class="halo__ring halo__ring--two"></span>
+              <span class="halo__rays"></span>
+              <span class="halo__disc"></span>
+              <span class="halo__caption">GOOD LUCK<br>IN 2027</span>
+            </div>
+
+            <button class="fortune-card" id="fortuneCard" type="button" aria-label="抽取新年签">
+              <span class="fortune-face fortune-front" aria-hidden="true">
+                <span class="fd-border"></span>
+                <span class="fd-corner fd-corner--tl"></span>
+                <span class="fd-corner fd-corner--tr"></span>
+                <span class="fd-corner fd-corner--bl"></span>
+                <span class="fd-corner fd-corner--br"></span>
+                <span class="fd-front-top">2027 <i>·</i> 新岁签</span>
+                <span class="fd-sun">
+                  <svg viewBox="0 0 240 240" focusable="false">
+                    <circle cx="120" cy="120" r="92" fill="none" stroke="currentColor" stroke-width="1"></circle>
+                    <circle cx="120" cy="120" r="72" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 6"></circle>
+                    <g fill="none" stroke="currentColor" stroke-width="1.2">
+                      <path d="M120 10v30M120 200v30M10 120h30M200 120h30M42 42l21 21M177 177l21 21M198 42l-21 21M63 177l-21 21"></path>
+                      <path d="M69 20l12 27M171 20l-12 27M20 69l27 12M220 69l-27 12M20 171l27-12M220 171l-27-12M69 220l12-27M171 220l-12-27"></path>
+                      <path d="M120 40c5 34 16 49 50 54-34 5-45 20-50 54-5-34-16-49-50-54 34-5 45-20 50-54Z" fill="currentColor" stroke="none"></path>
+                    </g>
+                  </svg>
+                </span>
+                <span class="fd-big-char">签</span>
+                <span class="fd-side fd-side--left">岁岁常欢愉</span>
+                <span class="fd-side fd-side--right">年年皆胜意</span>
+                <span class="fd-front-bottom"><i></i><b id="fortuneFrontPrompt">请轻触卡面 · 抽取签文</b><i></i></span>
+              </span>
+
+              <span class="fortune-face fortune-back" aria-hidden="true">
+                <span class="fd-border fd-border--back"></span>
+                <span class="fd-back-top"><span>2027 · 新岁签</span><span id="fNo">NO. 01</span></span>
+                <span class="fd-rank" id="fRank">上上签</span>
+                <strong class="fd-title" id="fTitle">云程发轫</strong>
+                <span class="fd-divider"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg><i></i></span>
+                <span class="fd-poem" id="fPoem">云程发轫风正举
+万里可期日日新</span>
+                <span class="fd-note" id="fNote">旧页轻轻合上，新的路已在脚下。大胆迈出第一步，好消息会在途中与你相逢。</span>
+                <span class="fd-meta">
+                  <span class="fd-meta__item">幸运色 <i class="fd-swatch" id="fSwatch" aria-hidden="true"></i><b id="fColor">朱砂红</b></span>
+                  <span class="fd-meta__item">关键词 <b id="fKeyword">启程</b></span>
+                </span>
+                <span class="fd-back-foot"><span>NEW YEAR · 2027</span><span class="fd-mini-stamp">如愿</span></span>
+              </span>
+            </button>
+
+            <span class="fortune-scene__tassel" aria-hidden="true"></span>
+          </div>
+          <p class="sr-only" id="fortuneAnnounce" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <div class="blessing" id="blessing" role="group" aria-label="新岁祝福" data-reveal>
+          <span class="blessing__glow" aria-hidden="true"></span>
+          <span class="blessing__seal" aria-hidden="true"><i>福</i></span>
+          <div class="blessing__body">
+            <p class="blessing__eyebrow"><span>新岁祝福</span><i aria-hidden="true">·</i><span>人人有份</span></p>
+            <p class="blessing__text" id="blessingText" aria-live="polite" aria-atomic="true">愿你眼里有光，心中有暖，所行皆坦途，所愿皆成真。</p>
+          </div>
+          <button class="blessing__btn" id="blessingBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+            <span>换一句祝福</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 心愿墙 ───────────── -->
+    <section class="wishes" id="wishes" aria-labelledby="wishesTitle">
+      <div class="wishes__glow wishes__glow--one" aria-hidden="true"></div>
+      <div class="wishes__glow wishes__glow--two" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="wishes__heading" data-reveal>
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>02</span><i aria-hidden="true">·</i><span>心愿墙</span>
+            </p>
+            <h2 class="section-title section-title--light" id="wishesTitle">
+              把心愿，<br><em>挂进 2027。</em>
+            </h2>
+          </div>
+          <p class="section-lead section-lead--light">
+            写下一句想对未来说的话。它会被留在这面心愿墙上，等<span class="nowrap">新岁的风</span>，替你轻轻收藏。
+          </p>
+        </div>
+
+        <div class="wishes__grid">
+          <div class="wish-form-wrap" data-reveal>
+            <form class="wish-form" id="wishForm" novalidate>
+              <div class="wish-form__head">
+                <span class="wish-form__icon" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-pen"></use></svg>
+                </span>
+                <div>
+                  <strong>写下你的心愿</strong>
+                  <span>把心意说给未来听。</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="wishName">怎么称呼你 <span>选填</span></label>
+                <input id="wishName" name="name" type="text" maxlength="12" placeholder="匿名旅人" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <div class="field__top">
+                  <label for="wishText">新年心愿 <span>必填</span></label>
+                  <span class="field__count" id="wishCount" aria-hidden="true">0 / 60</span>
+                </div>
+                <textarea id="wishText" name="wish" rows="3" maxlength="60" placeholder="例如：愿 2027 的每一天，都有小小的期待。" aria-describedby="wishError wishPrivacy"></textarea>
+                <p class="field__error" id="wishError" role="alert"></p>
+              </div>
+
+              <button class="btn btn--gold btn--full" id="wishSubmit" type="submit">
+                <span>挂上心愿墙</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+              </button>
+              <p class="wish-form__privacy" id="wishPrivacy">
+                <svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg>
+                <span id="wishPrivacyText">心愿会公开展示给所有来访者，请勿填写真实姓名、联系方式等隐私信息。</span>
+              </p>
+            </form>
+          </div>
+
+          <div class="wish-wall-wrap" data-reveal>
+            <div class="wish-wall__top">
+              <h3>心愿墙</h3>
+              <span class="wish-count" id="wishCountBadge">正在打开…</span>
+            </div>
+            <p class="wish-wall__mode" id="wishWallMode" role="status" aria-live="polite">正在打开心愿墙…</p>
+            <div class="wish-wall" id="wishWall" role="list" aria-label="大家写下的心愿"></div>
+            <noscript>
+              <p class="wish-wall__noscript">开启 JavaScript 后，就可以写心愿、抽新年签和点燃烟花了。</p>
+            </noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────── 页尾祝福 ───────────── -->
+  <footer class="site-footer" aria-labelledby="footerTitle">
+    <div class="site-footer__glow" aria-hidden="true"></div>
+    <div class="site-footer__year" aria-hidden="true">2027</div>
+    <div class="container site-footer__inner" data-reveal>
+      <p class="eyebrow eyebrow--center">
+        <span class="eyebrow__line" aria-hidden="true"></span>
+        <span>HELLO, 2027</span><i aria-hidden="true">·</i><span>新岁启程</span>
+        <span class="eyebrow__line" aria-hidden="true"></span>
+      </p>
+      <h2 id="footerTitle">愿新岁，<span>胜旧年。</span></h2>
+      <p class="site-footer__lead">
+        愿你所求皆如愿，所行化坦途；<br>
+        愿你在此刻种下的每一个心愿，都在来年一路生花。
+      </p>
+      <div class="site-footer__actions">
+        <button class="voice-greeting" id="voiceGreetingBtn" type="button" aria-label="播放来自春晚的语音祝福：新春快乐">
+          <span class="voice-greeting__play" aria-hidden="true">
+            <svg class="voice-greeting__play-icon" viewBox="0 0 24 24"><path d="M8.5 5.4c0-.8.9-1.3 1.6-.9l9.1 6.1c.6.4.6 1.3 0 1.7l-9.1 6.1c-.7.4-1.6-.1-1.6-.9V5.4Z" fill="currentColor"/></svg>
+            <svg class="voice-greeting__stop-icon" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>
+          </span>
+          <span class="voice-greeting__copy">
+            <span class="voice-greeting__eyebrow">TO YOU <i aria-hidden="true">·</i> 来自春晚的祝福</span>
+            <span class="voice-greeting__title">听一句「新春快乐」</span>
+          </span>
+          <span class="voice-greeting__waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="btn btn--outline" id="footerFireworksBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+          <span>再看一场新岁烟花</span>
+        </button>
+      </div>
+      <audio id="voiceGreetingAudio" preload="auto" src="assets/happy-new-year-voice.mp3"></audio>
+      <p class="sr-only" id="voiceGreetingAnnounce" aria-live="polite" aria-atomic="true"></p>
+
+      <div class="site-footer__bottom">
+        <span>© 2027 新岁序开 · 共赴新程</span>
+        <span class="site-footer__dot" aria-hidden="true">·</span>
+        <span>把今天，写成新的开始。</span>
+        <a href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="midnightAudio" preload="auto" src="assets/midnight-bells-greeting.mp3"></audio>
+
+  <div class="midnight-welcome" id="midnightWelcome" role="dialog" aria-modal="true" aria-labelledby="midnightTitle" aria-describedby="midnightLead" hidden>
+    <div class="midnight-welcome__backdrop" data-midnight-close></div>
+    <div class="midnight-welcome__card">
+      <span class="midnight-welcome__halo" aria-hidden="true"></span>
+      <p class="eyebrow eyebrow--center midnight-welcome__eyebrow">
+        <span class="eyebrow__line" aria-hidden="true"></span>
+        <span>2027 · HAPPY NEW YEAR</span><i aria-hidden="true">·</i><span>岁序更新</span>
+        <span class="eyebrow__line" aria-hidden="true"></span>
+      </p>
+      <p class="midnight-welcome__year" aria-hidden="true">2027</p>
+      <h2 class="midnight-welcome__title" id="midnightTitle">新年快乐</h2>
+      <p class="midnight-welcome__lead" id="midnightLead">钟声已响，新岁已至。<br>愿你我在 2027，皆得所愿，一路生花。</p>
+      <div class="midnight-welcome__actions">
+        <button class="btn btn--gold" id="midnightListenBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg>
+          <span id="midnightListenText">再听一次钟声与祝福</span>
+        </button>
+        <button class="btn btn--ghost" id="midnightEnterBtn" type="button">收下祝福，走进 2027</button>
+      </div>
+      <p class="midnight-welcome__status" id="midnightStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
